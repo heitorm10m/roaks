@@ -1,0 +1,107 @@
+source_document:
+  title: Roark's Formulas for Stress and Strain
+  local_pdf_path: C:/Users/heitor.matos/Downloads/Roarks-formulas-for-stress-and-strain.pdf
+  sha256: 08E28F98D3088FC6ED3FB049BCE5B3C4B36CC5F8F698A7311B6A76E3905AA137
+  canonical_chapter: Chapter 11
+  usage_role: canonical_external_reference
+  copyright_policy: |
+    Keep the book as an external copyrighted source. The repository stores
+    only derived notes, case mappings, and traceability metadata. Do not
+    copy Chapter 11 or its tables verbatim into project files.
+
+chapter_11_sections:
+  - section_id: "11.1"
+    title: Common Case
+    project_role: foundational_concepts
+    implementation_status: documentary_basis
+  - section_id: "11.2"
+    title: Bending of Uniform-Thickness Plates with Circular Boundaries
+    project_role: primary_active_family
+    implementation_status: partially_implemented
+  - section_id: "11.3"
+    title: Circular-Plate Deflection due to Shear
+    project_role: shear_correction_basis
+    implementation_status: partially_implemented
+  - section_id: "11.4"
+    title: Bimetallic Plates
+    project_role: future_scope_only
+    implementation_status: document_only
+  - section_id: "11.5"
+    title: Nonuniform Loading of Circular Plates
+    project_role: distributed_axisymmetric_loading_basis
+    implementation_status: partially_implemented
+  - section_id: "11.6"
+    title: Circular Plates on Elastic Foundations
+    project_role: controlled_winkler_extension
+    implementation_status: partially_implemented
+  - section_id: "11.7"
+    title: Circular Plates of Variable Thickness
+    project_role: future_circular_extension
+    implementation_status: document_only
+  - section_id: "11.8"
+    title: Disk Springs
+    project_role: excluded_from_active_solver
+    implementation_status: out_of_active_solver_scope
+  - section_id: "11.9"
+    title: Narrow Ring under Distributed Torque about Its Axis
+    project_role: excluded_from_active_solver
+    implementation_status: out_of_active_solver_scope
+  - section_id: "11.10"
+    title: Bending of Uniform-Thickness Plates with Straight Boundaries
+    project_role: documentary_universe_only
+    implementation_status: document_only
+  - section_id: "11.11"
+    title: Effect of Large Deflection; Diaphragm Stresses
+    project_role: controlled_large_deflection_extension
+    implementation_status: partially_implemented
+  - section_id: "11.12"
+    title: Plastic Analysis of Plates
+    project_role: future_non_linear_limit_scope
+    implementation_status: document_only
+  - section_id: "11.13"
+    title: Ultimate Strength
+    project_role: future_capacity_scope
+    implementation_status: document_only
+  - section_id: "11.14"
+    title: Tables 11.1-11.4
+    project_role: tabulated_reference_groups
+    implementation_status: document_only
+
+table_groups:
+  - table_id: "11.1"
+    title: pending_freeze
+    status: traced_not_transcribed
+    notes: Freeze exact title, pages, and case links against the canonical PDF before using values in the solver.
+  - table_id: "11.2"
+    title: pending_freeze
+    status: traced_not_transcribed
+    notes: Main basis for current circular-case mapping. Values must be frozen case by case, not copied as a full table.
+  - table_id: "11.3"
+    title: pending_freeze
+    status: traced_not_transcribed
+    notes: Keep as documentary reference only until exact edition/page freeze is completed.
+  - table_id: "11.4"
+    title: pending_freeze
+    status: traced_not_transcribed
+    notes: Keep as documentary reference only until exact edition/page freeze is completed.
+
+concept_families:
+  - thin plate theory
+  - circular-boundary plates
+  - straight-boundary plates
+  - axisymmetric distributed loading
+  - concentrated loading over small area
+  - equivalent radius
+  - shear deflection
+  - Winkler elastic foundation
+  - variable thickness
+  - large deflection
+  - diaphragm stress
+  - plastic analysis
+  - ultimate strength
+
+freeze_policy:
+  edition: freeze against the canonical PDF above
+  pages: freeze per section and per implemented case
+  tables: freeze per case and per documentary family
+  values: store only derived solver coefficients and traceable case mappings, not verbatim table dumps

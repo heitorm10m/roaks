@@ -11,9 +11,25 @@ def test_catalog_contains_required_metadata_fields() -> None:
         assert metadata_fields == REQUIRED_METADATA_FIELDS
 
 
-def test_only_two_mvp_cases_are_registered() -> None:
+def test_eighteen_active_circular_cases_are_registered() -> None:
     case_ids = [case.metadata.case_id for case in CATALOG.list_cases()]
     assert case_ids == [
+        "plate.circular.annular_linear_clamped",
+        "plate.circular.annular_linear_ss",
+        "plate.circular.annular_parabolic_clamped",
+        "plate.circular.annular_parabolic_ss",
+        "plate.circular.annular_uniform_clamped",
+        "plate.circular.annular_uniform_ss",
+        "plate.circular.central_load_clamped",
+        "plate.circular.central_load_ss",
+        "plate.circular.foundation_uniform_clamped",
+        "plate.circular.foundation_uniform_ss",
+        "plate.circular.linear_pressure_clamped",
+        "plate.circular.linear_pressure_ss",
+        "plate.circular.parabolic_pressure_clamped",
+        "plate.circular.parabolic_pressure_ss",
         "plate.circular.uniform_clamped",
+        "plate.circular.uniform_clamped_large_deflection",
         "plate.circular.uniform_ss",
+        "plate.circular.uniform_ss_large_deflection",
     ]

@@ -109,3 +109,23 @@ def build_case_schematic(boundary_kind: BoundaryKind, title: str) -> Figure:
     ax.axis("off")
     fig.tight_layout()
     return fig
+
+
+def build_text_summary_plot(title: str, lines: list[str]) -> Figure:
+    """Builds a text-only figure for cases that expose maxima rather than radial fields."""
+
+    fig, ax = plt.subplots(figsize=(7.0, 4.0))
+    ax.axis("off")
+    ax.set_title(title)
+    ax.text(
+        0.02,
+        0.98,
+        "\n".join(lines),
+        va="top",
+        ha="left",
+        fontsize=10.5,
+        family="monospace",
+        transform=ax.transAxes,
+    )
+    fig.tight_layout()
+    return fig

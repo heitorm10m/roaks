@@ -1,0 +1,28 @@
+# Project Agent Rules
+
+- This repository implements only Roark-based plate cases.
+- In Phase 1, the scope is restricted to:
+  - thin plates;
+  - isotropic, homogeneous, linear-elastic material;
+  - small deflections;
+  - constant thickness;
+  - consistent SI units.
+- Do not invent formulas, load cases, geometries, support conditions, or combinations that are not explicitly cataloged.
+- Before editing any solver, consult `docs/roark/`.
+- Each implemented solver must map to exactly one documented `case_id`.
+- Keep hypotheses, validity limits, required inputs, and expected outputs explicit in code and documentation.
+- Distinguish and preserve the meaning of:
+  - `documented`
+  - `implemented`
+  - `verified`
+  - `exposed_in_ui`
+- Do not expose cases in the UI unless they are both implemented and explicitly marked `exposed_in_ui`.
+- Every new case must include:
+  - catalog entry;
+  - case document under `docs/roark/`;
+  - typed input validation;
+  - automated tests;
+  - minimal documentation update.
+- Do not expand Phase 1 to rectangular plates, beams, shells, columns, or generic geometry builders.
+- Do not change existing formulas without recording the reason and updating regression tests.
+- If bibliographic edition, table, or page is not frozen, keep the reference fields explicit and mark them as `pending` or `null`; never invent them.

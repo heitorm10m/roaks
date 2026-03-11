@@ -1,0 +1,1193 @@
+- entry_id: roark.chapter11.1.common_case
+  entry_kind: family
+  case_id: null
+  document_slot: DOC-11-1
+  title: Common Case
+  chapter_section: 11.1
+  family: chapter_group
+  geometry: pending
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 common plate case framework
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary group only
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.2.circular_uniform_thickness
+  entry_kind: family
+  case_id: null
+  document_slot: DOC-11-2
+  title: Bending of Uniform-Thickness Plates with Circular Boundaries
+  chapter_section: 11.2
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: circular boundaries
+  loading_type: multiple
+  source_reference: Roark Chapter 11 circular uniform-thickness plate family
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary family entry
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: PL-CIRC-001
+  entry_kind: case
+  case_id: plate.circular.uniform_ss
+  document_slot: PL-CIRC-001
+  title: Circular plate, uniformly distributed load, simply supported edge
+  chapter_section: 11.2
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: simply supported edge
+  loading_type: uniformly distributed load
+  source_reference: Roark Chapter 11 circular plate under uniformly distributed load with simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition, table, and page freeze pending
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+  required_inputs: [a, t, E, nu, q]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_uniform
+  documentation_file: docs/roark/circular/PL-CIRC-001.md
+
+- entry_id: PL-CIRC-002
+  entry_kind: case
+  case_id: plate.circular.uniform_clamped
+  document_slot: PL-CIRC-002
+  title: Circular plate, uniformly distributed load, clamped edge
+  chapter_section: 11.2
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: clamped edge
+  loading_type: uniformly distributed load
+  source_reference: Roark Chapter 11 circular plate under uniformly distributed load with clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition, table, and page freeze pending
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+  required_inputs: [a, t, E, nu, q]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_uniform
+  documentation_file: docs/roark/circular/PL-CIRC-002.md
+
+- entry_id: PL-CIRC-003
+  entry_kind: case
+  case_id: plate.circular.central_load_ss
+  document_slot: PL-CIRC-003
+  title: Circular plate, concentrated central load, simply supported edge
+  chapter_section: 11.2
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: simply supported edge
+  loading_type: concentrated central load over a very small circular area
+  source_reference: Roark Chapter 11 / Table 11.2 family for central load over very small circular area, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; solver uses equivalent radius regularization when applicable
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Total load W represented over a very small central circular area
+  required_inputs: [a, t, E, nu, W, ro]
+  output_fields: [D, r, w_bending(r), w_total(r), w(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), r0_eq, summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_central_load
+  documentation_file: docs/roark/circular/PL-CIRC-003.md
+
+- entry_id: PL-CIRC-004
+  entry_kind: case
+  case_id: plate.circular.central_load_clamped
+  document_slot: PL-CIRC-004
+  title: Circular plate, concentrated central load, clamped edge
+  chapter_section: 11.2
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: clamped edge
+  loading_type: concentrated central load over a very small circular area
+  source_reference: Roark Chapter 11 / Table 11.2 family for central load over very small circular area, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; solver uses equivalent radius regularization when applicable
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Total load W represented over a very small central circular area
+  required_inputs: [a, t, E, nu, W, ro]
+  output_fields: [D, r, w_bending(r), w_total(r), w(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), r0_eq, summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_central_load
+  documentation_file: docs/roark/circular/PL-CIRC-004.md
+
+- entry_id: PL-CIRC-005
+  entry_kind: case
+  case_id: plate.circular.linear_pressure_ss
+  document_slot: PL-CIRC-005
+  title: Circular plate, linearly increasing pressure, simply supported edge
+  chapter_section: 11.5
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: simply supported edge
+  loading_type: linearly increasing pressure from center to edge
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under linearly increasing axisymmetric pressure, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses the solid-plate limit with q(r) = q_max (r / a)
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Pressure law q(r) = q_max (r / a)
+  required_inputs: [a, t, E, nu, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_linear_pressure
+  documentation_file: docs/roark/circular/PL-CIRC-005.md
+
+- entry_id: PL-CIRC-006
+  entry_kind: case
+  case_id: plate.circular.linear_pressure_clamped
+  document_slot: PL-CIRC-006
+  title: Circular plate, linearly increasing pressure, clamped edge
+  chapter_section: 11.5
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: clamped edge
+  loading_type: linearly increasing pressure from center to edge
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under linearly increasing axisymmetric pressure, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses the solid-plate limit with q(r) = q_max (r / a)
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Pressure law q(r) = q_max (r / a)
+  required_inputs: [a, t, E, nu, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_linear_pressure
+  documentation_file: docs/roark/circular/PL-CIRC-006.md
+
+- entry_id: PL-CIRC-007
+  entry_kind: case
+  case_id: plate.circular.parabolic_pressure_ss
+  document_slot: PL-CIRC-007
+  title: Circular plate, parabolically increasing pressure, simply supported edge
+  chapter_section: 11.5
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: simply supported edge
+  loading_type: parabolically increasing pressure from center to edge
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under parabolically increasing axisymmetric pressure, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses the solid-plate limit with q(r) = q_max (r / a)^2
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Pressure law q(r) = q_max (r / a)^2
+  required_inputs: [a, t, E, nu, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_parabolic_pressure
+  documentation_file: docs/roark/circular/PL-CIRC-007.md
+
+- entry_id: PL-CIRC-008
+  entry_kind: case
+  case_id: plate.circular.parabolic_pressure_clamped
+  document_slot: PL-CIRC-008
+  title: Circular plate, parabolically increasing pressure, clamped edge
+  chapter_section: 11.5
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: clamped edge
+  loading_type: parabolically increasing pressure from center to edge
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under parabolically increasing axisymmetric pressure, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses the solid-plate limit with q(r) = q_max (r / a)^2
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Pressure law q(r) = q_max (r / a)^2
+  required_inputs: [a, t, E, nu, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_parabolic_pressure
+  documentation_file: docs/roark/circular/PL-CIRC-008.md
+
+- entry_id: PL-CIRC-009
+  entry_kind: case
+  case_id: plate.circular.annular_uniform_ss
+  document_slot: PL-CIRC-009
+  title: Circular plate, annular uniform pressure, simply supported edge
+  chapter_section: 11.5
+  family: circular
+  geometry: solid circular plate with outer annular loading
+  boundary_condition: simply supported edge
+  loading_type: uniform pressure applied only from ro to a
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under uniform pressure over the outer annulus ro <= r <= a, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime treats ro as the start radius of the loaded annulus on a solid circular plate
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Uniform pressure q_max applied only over ro <= r <= a
+  required_inputs: [a, t, E, nu, ro, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_annular_uniform
+  documentation_file: docs/roark/circular/PL-CIRC-009.md
+
+- entry_id: PL-CIRC-010
+  entry_kind: case
+  case_id: plate.circular.annular_uniform_clamped
+  document_slot: PL-CIRC-010
+  title: Circular plate, annular uniform pressure, clamped edge
+  chapter_section: 11.5
+  family: circular
+  geometry: solid circular plate with outer annular loading
+  boundary_condition: clamped edge
+  loading_type: uniform pressure applied only from ro to a
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under uniform pressure over the outer annulus ro <= r <= a, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime treats ro as the start radius of the loaded annulus on a solid circular plate
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Uniform pressure q_max applied only over ro <= r <= a
+  required_inputs: [a, t, E, nu, ro, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_annular_uniform
+  documentation_file: docs/roark/circular/PL-CIRC-010.md
+
+- entry_id: PL-CIRC-011
+  entry_kind: case
+  case_id: plate.circular.annular_linear_ss
+  document_slot: PL-CIRC-011
+  title: Circular plate, annular linearly increasing pressure, simply supported edge
+  chapter_section: 11.5
+  family: circular
+  geometry: solid circular plate with outer annular loading
+  boundary_condition: simply supported edge
+  loading_type: linearly increasing pressure applied only from ro to a
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under pressure increasing linearly from 0 at ro to q_max at a, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses q(r) = q_max ((r - ro)/(a - ro)) on the loaded annulus
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Pressure law q(r) = q_max ((r - ro)/(a - ro)) for ro <= r <= a
+  required_inputs: [a, t, E, nu, ro, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_annular_linear
+  documentation_file: docs/roark/circular/PL-CIRC-011.md
+
+- entry_id: PL-CIRC-012
+  entry_kind: case
+  case_id: plate.circular.annular_linear_clamped
+  document_slot: PL-CIRC-012
+  title: Circular plate, annular linearly increasing pressure, clamped edge
+  chapter_section: 11.5
+  family: circular
+  geometry: solid circular plate with outer annular loading
+  boundary_condition: clamped edge
+  loading_type: linearly increasing pressure applied only from ro to a
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under pressure increasing linearly from 0 at ro to q_max at a, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses q(r) = q_max ((r - ro)/(a - ro)) on the loaded annulus
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Pressure law q(r) = q_max ((r - ro)/(a - ro)) for ro <= r <= a
+  required_inputs: [a, t, E, nu, ro, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_annular_linear
+  documentation_file: docs/roark/circular/PL-CIRC-012.md
+
+- entry_id: PL-CIRC-013
+  entry_kind: case
+  case_id: plate.circular.annular_parabolic_ss
+  document_slot: PL-CIRC-013
+  title: Circular plate, annular parabolically increasing pressure, simply supported edge
+  chapter_section: 11.5
+  family: circular
+  geometry: solid circular plate with outer annular loading
+  boundary_condition: simply supported edge
+  loading_type: parabolically increasing pressure applied only from ro to a
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under pressure increasing parabolically from 0 at ro to q_max at a, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses q(r) = q_max ((r - ro)/(a - ro))^2 on the loaded annulus
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Pressure law q(r) = q_max ((r - ro)/(a - ro))^2 for ro <= r <= a
+  required_inputs: [a, t, E, nu, ro, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_annular_parabolic
+  documentation_file: docs/roark/circular/PL-CIRC-013.md
+
+- entry_id: PL-CIRC-014
+  entry_kind: case
+  case_id: plate.circular.annular_parabolic_clamped
+  document_slot: PL-CIRC-014
+  title: Circular plate, annular parabolically increasing pressure, clamped edge
+  chapter_section: 11.5
+  family: circular
+  geometry: solid circular plate with outer annular loading
+  boundary_condition: clamped edge
+  loading_type: parabolically increasing pressure applied only from ro to a
+  source_reference: Roark Chapter 11 / Table 11.2 family for solid circular plates under pressure increasing parabolically from 0 at ro to q_max at a, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: Table 11.2
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition and page freeze pending; runtime uses q(r) = q_max ((r - ro)/(a - ro))^2 on the loaded annulus
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Pressure law q(r) = q_max ((r - ro)/(a - ro))^2 for ro <= r <= a
+  required_inputs: [a, t, E, nu, ro, q_max]
+  output_fields: [D, r, w_bending(r), w_shear(r), w_total(r), w(r), dw/dr, Q_r(r), M_r(r), M_theta(r), sigma_r(r), sigma_theta(r), summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_annular_parabolic
+  documentation_file: docs/roark/circular/PL-CIRC-014.md
+
+- entry_id: roark.chapter11.3.circular_shear_correction
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-3
+  title: Circular-Plate Deflection due to Shear
+  chapter_section: 11.3
+  family: circular
+  geometry: circular plate
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 circular-plate shear deflection topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder; partially active in runtime only for the supported distributed axisymmetric circular cases.
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.5.nonuniform_circular_loading
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-5
+  title: Nonuniform Loading of Circular Plates
+  chapter_section: 11.5
+  family: circular
+  geometry: circular plate
+  boundary_condition: pending
+  loading_type: nonuniform circular loading
+  source_reference: Roark Chapter 11 nonuniform circular loading family
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary family entry; partially implemented for PL-CIRC-005 through PL-CIRC-014
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: PL-CIRC-015
+  entry_kind: case
+  case_id: plate.circular.foundation_uniform_ss
+  document_slot: PL-CIRC-015
+  title: Circular plate, uniform load, simply supported edge, Winkler foundation
+  chapter_section: 11.6
+  family: circular
+  geometry: circular plate with constant thickness on elastic foundation
+  boundary_condition: simply supported edge
+  loading_type: uniform load over full plate on elastic foundation
+  source_reference: Roark Chapter 11.6 spirit for solid circular plates on elastic foundations under full-plate uniform load, simply supported edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition, table, and page freeze pending; runtime uses a controlled iterative Winkler reaction update projected onto the documented full-plate axisymmetric basis
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Winkler foundation reaction q_f(r) = k_f w(r) opposes the plate deflection
+    - Foundation reaction is iteratively projected onto the documented {uniform, linear, parabolic} full-plate axisymmetric basis
+  required_inputs: [a, t, E, nu, q, k_f]
+  output_fields:
+    [
+      D,
+      r,
+      w_bending(r),
+      w_shear(r),
+      w_total(r),
+      w(r),
+      dw/dr,
+      Q_r(r),
+      M_r(r),
+      M_theta(r),
+      sigma_r(r),
+      sigma_theta(r),
+      foundation_reaction(r),
+      applied_load_profile(r),
+      effective_resultant_load_profile(r),
+      iteration_count,
+      convergence_metric,
+      summary_table,
+    ]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_foundation_uniform
+  documentation_file: docs/roark/circular/PL-CIRC-015.md
+
+- entry_id: PL-CIRC-016
+  entry_kind: case
+  case_id: plate.circular.foundation_uniform_clamped
+  document_slot: PL-CIRC-016
+  title: Circular plate, uniform load, clamped edge, Winkler foundation
+  chapter_section: 11.6
+  family: circular
+  geometry: circular plate with constant thickness on elastic foundation
+  boundary_condition: clamped edge
+  loading_type: uniform load over full plate on elastic foundation
+  source_reference: Roark Chapter 11.6 spirit for solid circular plates on elastic foundations under full-plate uniform load, clamped edge
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition, table, and page freeze pending; runtime uses a controlled iterative Winkler reaction update projected onto the documented full-plate axisymmetric basis
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Small deflection kinematics
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Clamped boundary at r = a
+    - Winkler foundation reaction q_f(r) = k_f w(r) opposes the plate deflection
+    - Foundation reaction is iteratively projected onto the documented {uniform, linear, parabolic} full-plate axisymmetric basis
+  required_inputs: [a, t, E, nu, q, k_f]
+  output_fields:
+    [
+      D,
+      r,
+      w_bending(r),
+      w_shear(r),
+      w_total(r),
+      w(r),
+      dw/dr,
+      Q_r(r),
+      M_r(r),
+      M_theta(r),
+      sigma_r(r),
+      sigma_theta(r),
+      foundation_reaction(r),
+      applied_load_profile(r),
+      effective_resultant_load_profile(r),
+      iteration_count,
+      convergence_metric,
+      summary_table,
+    ]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: true
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_foundation_uniform
+  documentation_file: docs/roark/circular/PL-CIRC-016.md
+
+- entry_id: roark.chapter11.6.elastic_foundation
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-6
+  title: Circular Plates on Elastic Foundations
+  chapter_section: 11.6
+  family: circular
+  geometry: circular plate
+  boundary_condition: pending
+  loading_type: elastic foundation
+  source_reference: Roark Chapter 11 circular plates on elastic foundations
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder; partially active in runtime only for PL-CIRC-015 and PL-CIRC-016
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.7.variable_thickness
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-7
+  title: Circular Plates of Variable Thickness
+  chapter_section: 11.7
+  family: circular
+  geometry: variable-thickness circular plate
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 circular plates of variable thickness
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder only
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.10.straight_boundary
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-10
+  title: Bending of Uniform-Thickness Plates with Straight Boundaries
+  chapter_section: 11.10
+  family: straight_boundary
+  geometry: straight-boundary plates
+  boundary_condition: pending
+  loading_type: multiple
+  source_reference: Roark Chapter 11 straight-boundary plate family
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder only; not implemented in active solver
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/straight_boundary/README.md
+
+- entry_id: PL-CIRC-017
+  entry_kind: case
+  case_id: plate.circular.uniform_ss_large_deflection
+  document_slot: PL-CIRC-017
+  title: Circular plate, uniform load, simply supported edge, large deflection
+  chapter_section: 11.11
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: simply supported edge
+  loading_type: uniform load over full plate, large deflection / diaphragm stress
+  source_reference: Roark Chapter 11.11 family for simply supported circular plates under full-plate uniform pressure
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition, table, and page freeze pending; runtime uses the documented scalar large-deflection relation for maxima only
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Simply supported boundary at r = a
+    - Large-deflection / diaphragm-stress relation solved as a scalar maximum-only equation
+    - Linear small-deflection solver remains available separately
+  required_inputs: [a, t, E, nu, q]
+  output_fields: [D, y_over_t, max_deflection, max_stress, bending_stress_component, diaphragm_stress_component, solver_method, iteration_count, residual, converged, summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.simply_supported_uniform_large_deflection
+  documentation_file: docs/roark/circular/PL-CIRC-017.md
+
+- entry_id: PL-CIRC-018
+  entry_kind: case
+  case_id: plate.circular.uniform_clamped_large_deflection
+  document_slot: PL-CIRC-018
+  title: Circular plate, uniform load, fixed edge, large deflection
+  chapter_section: 11.11
+  family: circular
+  geometry: circular plate with constant thickness
+  boundary_condition: fixed edge interpreted as fixed but not held
+  loading_type: uniform load over full plate, large deflection / diaphragm stress
+  source_reference: Roark Chapter 11.11 family for fixed-but-not-held circular plates under full-plate uniform pressure
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Exact edition, table, and page freeze pending; runtime maps this to the clamped large-deflection case id while keeping the fixed-but-not-held interpretation explicit
+  assumptions:
+    - Thin plate formulation
+    - Isotropic, homogeneous, linear-elastic material
+    - Constant thickness
+    - Static loading with consistent SI units
+    - Axisymmetric response
+    - Fixed edge interpreted as fixed but not held, with no edge tension
+    - Large-deflection / diaphragm-stress relation solved as a scalar maximum-only equation
+    - Linear small-deflection clamped solver remains available separately
+  required_inputs: [a, t, E, nu, q]
+  output_fields: [D, y_over_t, max_deflection, max_stress, bending_stress_component, diaphragm_stress_component, solver_method, iteration_count, residual, converged, summary_table]
+  documented: true
+  implemented: true
+  verified: true
+  exposed_in_ui: true
+  shear_correction_implemented: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: roark_plates.cases.circular.clamped_uniform_large_deflection
+  documentation_file: docs/roark/circular/PL-CIRC-018.md
+
+- entry_id: roark.chapter11.11.large_deflection
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-11
+  title: Effect of Large Deflection; Diaphragm Stresses
+  chapter_section: 11.11
+  family: nonlinear_extension
+  geometry: plates
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 large deflection and diaphragm stress topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder; partially active in runtime only for PL-CIRC-017 and PL-CIRC-018
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.12.plastic_analysis
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-12
+  title: Plastic Analysis of Plates
+  chapter_section: 11.12
+  family: nonlinear_extension
+  geometry: plates
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 plastic analysis topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder only
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.13.ultimate_strength
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-13
+  title: Ultimate Strength
+  chapter_section: 11.13
+  family: nonlinear_extension
+  geometry: plates
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 ultimate strength topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder only
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.14.tables_11_1_to_11_4
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-14
+  title: Tables 11.1 to 11.4
+  chapter_section: 11.14
+  family: chapter_tables
+  geometry: multiple
+  boundary_condition: multiple
+  loading_type: multiple
+  source_reference: Roark Chapter 11 summary tables 11.1 to 11.4
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Documentary placeholder only
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: true
+  future_scope: false
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.4.bimetallic_plates
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-4
+  title: Bimetallic Plates
+  chapter_section: 11.4
+  family: bimetallic
+  geometry: plates
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 bimetallic plate topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Future documentary scope only
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: false
+  future_scope: true
+  out_of_active_solver_scope: false
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.8.disk_springs
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-8
+  title: Disk Springs
+  chapter_section: 11.8
+  family: out_of_scope_topic
+  geometry: disk spring
+  boundary_condition: pending
+  loading_type: pending
+  source_reference: Roark Chapter 11 disk spring topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Outside the active solver scope
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: false
+  future_scope: false
+  out_of_active_solver_scope: true
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md
+
+- entry_id: roark.chapter11.9.narrow_ring_torque
+  entry_kind: placeholder
+  case_id: null
+  document_slot: DOC-11-9
+  title: Narrow Ring under Distributed Torque about Its Axis
+  chapter_section: 11.9
+  family: out_of_scope_topic
+  geometry: narrow ring
+  boundary_condition: pending
+  loading_type: distributed torque
+  source_reference: Roark Chapter 11 narrow ring under distributed torque topic
+  reference_book: Roark's Formulas for Stress and Strain
+  reference_edition: pending
+  reference_chapter: Chapter 11
+  reference_table: pending
+  reference_page_start: null
+  reference_page_end: null
+  reference_notes: Outside the active solver scope
+  assumptions: []
+  required_inputs: []
+  output_fields: []
+  documented: true
+  implemented: false
+  verified: false
+  exposed_in_ui: false
+  in_scope_now: false
+  future_scope: false
+  out_of_active_solver_scope: true
+  solver_module: null
+  documentation_file: docs/roark/chapter_11_scope.md

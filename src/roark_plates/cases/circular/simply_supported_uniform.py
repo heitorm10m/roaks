@@ -5,44 +5,33 @@ from __future__ import annotations
 import numpy as np
 
 from roark_plates.cases.base import PlateCase
-from roark_plates.core.constants import BASE_ASSUMPTIONS
+from roark_plates.cases.circular.common import (
+    CIRCULAR_SHEAR_CORRECTED_OUTPUT_FIELDS,
+    build_circular_case_metadata,
+)
 from roark_plates.core.formulas import compute_flexural_rigidity
-from roark_plates.core.models import BoundaryKind, CaseInputs, CaseMetadata
+from roark_plates.core.models import BoundaryKind, CaseInputs
 
 
 class CircularUniformSimplySupportedCase(PlateCase):
     """Closed-form solver for the simply supported circular plate benchmark."""
 
     boundary_kind = BoundaryKind.SIMPLY_SUPPORTED
-    metadata = CaseMetadata(
+    required_load_fields = ("q",)
+    metadata = build_circular_case_metadata(
         case_id="plate.circular.uniform_ss",
         title="Circular plate, uniform load, simply supported edge",
-        family="plates",
-        geometry="circular plate with constant thickness",
         boundary_condition="simply supported edge",
-        loading_type="uniform transverse pressure",
+        boundary_note="Simply supported boundary at r = a.",
         source_reference=(
-            "Roark plates chapter, circular plate under uniform load with simply supported edge; "
+            "Roark plates chapter, circular plate under uniformly distributed load with simply "
+            "supported edge; "
             "cross-checked against classical axisymmetric plate theory."
         ),
-        assumptions=BASE_ASSUMPTIONS
-        + (
-            "Axisymmetric response.",
-            "Simply supported boundary at r = a.",
-        ),
-        required_inputs=("a", "t", "E", "nu", "q"),
-        output_fields=(
-            "D",
-            "r",
-            "w(r)",
-            "M_r(r)",
-            "M_theta(r)",
-            "sigma_r(r)",
-            "sigma_theta(r)",
-            "summary_table",
-        ),
-        solver_class="CircularUniformSimplySupportedCase",
-        implemented=True,
+        output_fields=CIRCULAR_SHEAR_CORRECTED_OUTPUT_FIELDS,
+        shear_correction_implemented=True,
+        solver_module="roark_plates.cases.circular.simply_supported_uniform",
+        documentation_file="docs/roark/circular/PL-CIRC-001.md",
     )
 
     def solve(self, inputs: CaseInputs):
@@ -64,14 +53,18 @@ class CircularUniformSimplySupportedCase(PlateCase):
             / (64.0 * D * (1.0 + nu))
             * ((1.0 + nu) * rho**4 - 2.0 * (3.0 + nu) * rho**2 + (5.0 + nu))
         )
+        slope = q * a**3 * ((1.0 + nu) * rho**3 - (3.0 + nu) * rho) / (16.0 * D * (1.0 + nu))
         radial_moment = q * (3.0 + nu) * (a**2 - r**2) / 16.0
         circumferential_moment = q * ((3.0 + nu) * a**2 - (1.0 + 3.0 * nu) * r**2) / 16.0
+        shear_force = -q * r / 2.0
 
         return self._build_results(
             inputs=inputs,
             flexural_rigidity=D,
             radial_coordinate=r,
             deflection=deflection,
+            slope=slope,
             radial_moment=radial_moment,
             circumferential_moment=circumferential_moment,
+            shear_force=shear_force,
         )

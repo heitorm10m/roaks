@@ -12,6 +12,7 @@ if str(SRC) not in sys.path:
 
 import streamlit as st
 
+from roark_plates.application import get_case, list_exposed_cases, solve_case
 from roark_plates.catalog import CATALOG
 from roark_plates.core.exceptions import PlateModelError
 from widgets.case_form import build_case_inputs, render_case_catalog, render_case_metadata, render_results
@@ -21,13 +22,13 @@ st.set_page_config(page_title="Roark Plates", layout="wide")
 st.title("Roark Plates")
 st.caption("Catalog-based analytical circular plate cases. Only implemented cases are selectable.")
 
-implemented_cases = CATALOG.list_cases(implemented_only=True)
+implemented_cases = list_exposed_cases(CATALOG)
 selected_case_id = st.sidebar.selectbox(
     "Implemented case",
     options=[case.metadata.case_id for case in implemented_cases],
-    format_func=lambda case_id: CATALOG.get(case_id).metadata.title,
+    format_func=lambda case_id: get_case(case_id, CATALOG).metadata.title,
 )
-selected_case = CATALOG.get(selected_case_id)
+selected_case = get_case(selected_case_id, CATALOG)
 
 st.sidebar.markdown("### Scope")
 st.sidebar.write("Plates only. No generic geometry builder. No non-catalog cases.")
@@ -37,8 +38,8 @@ overview_tab, solver_tab = st.tabs(["Project overview", "Case solver"])
 with overview_tab:
     st.subheader("Current scope")
     st.write(
-        "This MVP implements two circular plate benchmarks under uniform pressure, keeping "
-        "the architecture open for future catalog expansion."
+        "This MVP implements four circular plate benchmarks under uniform pressure or concentrated "
+        "central load, keeping the architecture open for future catalog expansion."
     )
     render_case_catalog(CATALOG)
 
@@ -57,7 +58,7 @@ with solver_tab:
 
     if run_case:
         try:
-            results = selected_case.solve(case_inputs)
+            results = solve_case(selected_case, case_inputs)
         except PlateModelError as exc:
             st.error(str(exc))
         else:

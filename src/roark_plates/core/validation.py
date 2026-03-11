@@ -18,7 +18,11 @@ def _ensure_real_scalar(name: str, value: float) -> float:
     return float(value)
 
 
-def validate_case_inputs(inputs: CaseInputs, expected_boundary: BoundaryKind) -> None:
+def validate_case_inputs(
+    inputs: CaseInputs,
+    expected_boundary: BoundaryKind,
+    required_load_fields: tuple[str, ...] = ("q",),
+) -> None:
     """Validates current case inputs against the shared project rules."""
 
     validate_plate_formula_dimensions()
@@ -27,7 +31,8 @@ def validate_case_inputs(inputs: CaseInputs, expected_boundary: BoundaryKind) ->
     nu = _ensure_real_scalar("nu", inputs.material.nu)
     radius = _ensure_real_scalar("a", inputs.geometry.radius)
     thickness = _ensure_real_scalar("t", inputs.geometry.thickness)
-    _ensure_real_scalar("q", inputs.load.q)
+    for field_name in required_load_fields:
+        _ensure_real_scalar(field_name, getattr(inputs.load, field_name))
 
     if E <= 0.0:
         raise ValidationError("Elastic modulus E must be greater than zero.")
@@ -45,6 +50,16 @@ def validate_case_inputs(inputs: CaseInputs, expected_boundary: BoundaryKind) ->
         raise ValidationError(
             f"'n_points' must be an integer greater than or equal to {MIN_RADIAL_POINTS}."
         )
+    if inputs.load.contact_radius is not None and inputs.load.contact_radius < 0.0:
+        raise ValidationError("Contact radius ro must be greater than or equal to zero.")
+    if inputs.load.contact_radius is not None and inputs.load.contact_radius >= radius:
+        raise ValidationError("Contact radius ro must remain smaller than the plate radius a.")
+    if inputs.load.load_start_radius is not None and inputs.load.load_start_radius < 0.0:
+        raise ValidationError("Load start radius ro must be greater than or equal to zero.")
+    if inputs.load.load_start_radius is not None and inputs.load.load_start_radius >= radius:
+        raise ValidationError("Load start radius ro must remain strictly smaller than the plate radius a.")
+    if inputs.load.foundation_modulus is not None and inputs.load.foundation_modulus < 0.0:
+        raise ValidationError("Foundation modulus k_f must be greater than or equal to zero.")
 
 
 def collect_scope_warnings(inputs: CaseInputs) -> tuple[str, ...]:
@@ -65,6 +80,19 @@ def collect_scope_warnings(inputs: CaseInputs) -> tuple[str, ...]:
         warnings.append(
             f"nu = {nu:.3f} is close to the incompressible limit; verify the material model assumptions."
         )
+    if inputs.load.foundation_modulus is not None:
+        k_f = inputs.load.foundation_modulus
+        stiffness_ratio = k_f * radius**4 / (
+            inputs.material.E * thickness**3 / (12.0 * (1.0 - nu**2))
+        )
+        if stiffness_ratio < 1.0e-3:
+            warnings.append(
+                "k_f a^4 / D is very small; the elastic-foundation case is close to the unsupported-plate limit."
+            )
+        if stiffness_ratio > 1.0e5:
+            warnings.append(
+                "k_f a^4 / D is very large; convergence may slow and the plate may behave close to a rigidly supported surface."
+            )
     return tuple(warnings)
 
 
